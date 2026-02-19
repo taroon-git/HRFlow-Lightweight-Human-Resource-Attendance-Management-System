@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="HRMS Lite - Human Resource Management System for managing employees and tracking attendance" />
+  <title>HRMS Lite - Employee & Attendance Management</title>
+
+  <style>
+    body {
+      margin: 0;
+      transition: background 0.5s ease, color 0.5s ease;
+      background: linear-gradient(-45deg, #4f46e5, #9333ea, #06b6d4, #3b82f6);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      font-family: Arial, sans-serif;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body.dark {
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #111827, #1f2937);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      color: #f1f5f9;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    body.dark .theme-toggle {
+      background: #1e293b;
+      color: white;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <button id="themeToggle" class="theme-toggle">
+    🌙
+  </button>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      body.classList.add("dark");
+      toggle.textContent = "☀️";
+    }
+
+    toggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      toggle.textContent = body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+  </script>
+
+  <script type="module" src="/src/main.jsx"></script>
+
+</body>
+</html>
