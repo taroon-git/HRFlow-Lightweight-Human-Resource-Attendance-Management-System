@@ -228,7 +228,7 @@ MIT License - Free to use for educational purposes.
 
 ## 👤 Author
 
-Your Name - [GitHub Profile]
+Your Name - Tarun kumar]
 
 ---
 
